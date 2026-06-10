@@ -1,0 +1,56 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# UX4G Design System 2.0 — React Kit
+
+A React component library and Storybook for the **UX4G Design System 2.0**
+(Universal Experience for Government — the Government of India's open design
+system). Faithful to the official UX4G web kit tokens (brand `#613AF5`,
+**Noto Sans**, Bootstrap-derived semantic palette), re-implemented as
+accessible, typed React components.
+
+## Tech stack
+
+| Concern        | Choice                                             |
+| -------------- | -------------------------------------------------- |
+| Framework      | React 19 + TypeScript                              |
+| Build / dev    | Vite 8                                             |
+| Styling        | Tailwind CSS v4 (CSS-first `@theme` tokens)        |
+| Primitives     | Radix UI (accessible behaviour) + shadcn patterns  |
+| Variants       | class-variance-authority + tailwind-merge          |
+| Forms          | React Hook Form + Zod (baked into form components) |
+| Global state   | Zustand (theme store, persisted)                   |
+| Docs           | Storybook 10 (autodocs + a11y addon)               |
+| Tests          | Vitest 4 + Testing Library (portable stories)      |
+
+## How it's organised
+
+- **Foundations** — colour, typography, spacing & radius tokens.
+- **Components** — the full UX4G catalog (Accordion, Alert, Badge, Button,
+  Card, Carousel, Chips, Dropdown, Modal, Navbar, Pagination, Popover,
+  Progress, Spinner, Stepper, Tabs, Toast, Tooltip, and more).
+- **Forms** — Input, Textarea, Select, Checkbox, Radio, Search, Date & Time,
+  Feedback — each with a **WithValidation** recipe wiring React Hook Form + Zod
+  through the shared `Form` primitives.
+
+## Theming
+
+Every colour is a CSS variable bound into Tailwind's `@theme`. Three themes
+ship out of the box — **Light**, **Dark**, and **High-contrast** — switchable
+from the Storybook toolbar (paintbrush icon) and, in an app, via the persisted
+Zustand `useThemeStore`.
+
+## Accessibility
+
+Interactive widgets are built on Radix primitives for correct focus
+management, keyboard interaction, and ARIA. Colour tokens target WCAG contrast,
+and the a11y addon runs axe checks on every story.
+
+```tsx
+import { Button } from "@/components/Button/Button";
+
+export function Example() {
+  return <Button tone="primary">Apply now</Button>;
+}
+```
